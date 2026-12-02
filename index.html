@@ -85,7 +85,8 @@ h1 em::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:10px;
 .scr::before{content:'';position:absolute;top:9px;left:50%;width:84px;height:22px;border-radius:12px;background:var(--ink);translate:-50% 0}
 :root[data-theme="dark"] .scr::before{background:#22231f}
 .stb{position:absolute;top:11px;left:24px;right:20px;height:18px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:-.2px}
-.stb .r{display:flex;align-items:center;gap:5px;font-size:11px}
+.stb .l,.stb .r{display:flex;align-items:center;gap:5px}
+.stb .l img{width:13px;height:auto;animation:pop .6s var(--bo) 1s backwards}
 .stb .wf{width:15px;height:15px;stroke-width:2.4}
 .bat{display:flex;align-items:center;gap:1px}
 .bat i{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3.5px;padding:1.5px;display:block}
@@ -253,7 +254,7 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:13px}
   </div>
   <div class="phw"><div class="ph" id="ph" aria-hidden="true">
     <div class="scr">
-      <div class="stb"><span id="clk">9:41</span><span class="r"><i data-i="wifi" class="wf"></i>100%<span class="bat"><i></i></span></span></div>
+      <div class="stb"><span class="l"><span id="clk">9:41</span><img id="sl" src="app/logo.png" alt=""></span><span class="r"><i data-i="wifi" class="wf"></i><span class="bat"><i></i></span></span></div>
       <div class="mc"><div class="mut">Média Geral</div><div class="big" id="cnt">0,0</div><div class="mut">4 disciplinas em acompanhamento</div></div>
       <div class="mc">
         <div class="mr">Matemática<span class="pl">8,6</span></div><div class="bar"><i style="width:86%;animation-delay:.6s"></i></div>
@@ -388,7 +389,7 @@ let cat='all';
 
 /* tema */
 const root=document.documentElement;
-function setT(t){root.dataset.theme=t;$('#lg').src=t=='dark'?'app/logo-dark.png':'app/logo.png';document.querySelector('meta[name=theme-color]').content=t=='dark'?'#393B35':'#F7F5F0'}
+function setT(t){root.dataset.theme=t;$('#lg').src=$('#sl').src=t=='dark'?'app/logo-dark.png':'app/logo.png';document.querySelector('meta[name=theme-color]').content=t=='dark'?'#393B35':'#F7F5F0'}
 let st=null;try{st=localStorage.getItem('notaup-ajuda-tema')}catch(e){}
 setT(st||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
 $('#thm').onclick=()=>{const t=root.dataset.theme=='dark'?'light':'dark';setT(t);try{localStorage.setItem('notaup-ajuda-tema',t)}catch(e){}};
