@@ -6,6 +6,10 @@
 <meta name="theme-color" content="#F7F5F0">
 <link rel="icon" type="image/png" href="app/icon-192.png">
 <link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="NotaUp">
+<script>/* aberto pelo ícone instalado: vai direto para o app */if(matchMedia('(display-mode: standalone)').matches||navigator.standalone)location.replace('app/')</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -171,6 +175,8 @@ mark{background:var(--yel);color:#393B35;border-radius:4px;padding:0 2px}
 .seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:14px;padding:4px;position:relative;max-width:320px;transition:background-color .5s}
 .seg button{position:relative;z-index:1;border:0;background:0;padding:10px;font-weight:600;font-size:14px;border-radius:10px;display:flex;gap:7px;align-items:center;justify-content:center}
 .seg button .ic{font-size:16px}
+.inb{border:0;font-family:inherit;font-size:15px;padding:13px 20px;margin-bottom:18px;animation:pop .5s var(--bo)}
+.inb[hidden]{display:none}.inb .ic{font-size:18px}.inb:hover .ic{transform:translateY(2px)}
 .seg .th{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--card);border-radius:10px;box-shadow:0 1px 4px #0002;transition:transform .45s var(--bo),background-color .5s}
 .seg.r .th{transform:translateX(100%)}
 .steps{list-style:none;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:s}
@@ -278,6 +284,7 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:13px}
   <div class="rv">
     <h2>Instale na tela inicial</h2>
     <p style="color:var(--mut);margin:10px 0 20px">O NotaUp é um app web: instale em segundos, sem loja de aplicativos, e use até sem internet.</p>
+    <button class="open inb" id="inb" hidden><i data-i="down"></i><span>Instalar app</span></button>
     <div class="seg" id="seg"><span class="th"></span><button class="on" data-o="ios"><i data-i="apple"></i>iPhone</button><button data-o="and"><i data-i="phone"></i>Android</button></div>
     <ol class="steps" id="steps"></ol>
   </div>
@@ -341,6 +348,7 @@ search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
 x:'<path d="M6 6l12 12M18 6 6 18"/>',
 check:'<path d="m5 12 5 5 9-10"/>',
 arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+down:'<path d="M12 4v11M7 10l5 5 5-5M5 20h14"/>',
 out:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'};
 const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
 const fillIcons=r=>r.querySelectorAll('i[data-i]').forEach(el=>{const t=document.createElement('template');t.innerHTML=ic(el.dataset.i);const s=t.content.firstChild;if(el.className)s.classList.add(...el.classList);el.replaceWith(s)});
@@ -349,7 +357,7 @@ const C=[['all','all','Todas'],['start','flag','Primeiros passos'],['notas','cha
 const F=[
 ['start','info','O que é o NotaUp?','<p>O NotaUp é um app para acompanhar suas <b>notas, médias e atividades</b> da escola ou faculdade. Ele calcula suas médias automaticamente, mostra quanto falta para passar, lembra das provas e tem um <b>assistente de voz</b> que faz tudo isso por comando falado.</p>'],
 ['start','user','Como crio meu perfil?','<p>Na primeira vez que você abre o app, basta informar <b>seu nome</b> e o <b>apelido do assistente</b> (por exemplo, “Jarvis”). Não precisa de cadastro em site nenhum: tudo fica no seu aparelho.</p><p>Depois você pode trocar foto, nome e apelido em <b>Configurações → Seu perfil</b>.</p>'],
-['start','phone','Como instalo o app no celular?','<p>O NotaUp é um app web, então ele é instalado pelo navegador:</p><ul><li><b>iPhone:</b> toque em <b>Abrir no app</b> pelo Safari, depois em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</li><li><b>Android:</b> toque em <b>Abrir no app</b> pelo Chrome, depois no menu <b>⋮</b> e em <b>Instalar app</b>.</li></ul><p>Veja o passo a passo em <a href="#instalar">Instale na tela inicial</a>.</p>'],
+['start','phone','Como instalo o app no celular?','<p>Pelo próprio site, sem loja de aplicativos:</p><ul><li><b>iPhone:</b> abra este site no Safari, toque em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</li><li><b>Android:</b> abra este site no Chrome e toque em <b>Instalar app</b> (ou no menu <b>⋮</b> → <b>Instalar app</b>).</li></ul><p>O ícone instalado <b>abre direto o app</b>.</p><p>Veja o passo a passo em <a href="#instalar">Instale na tela inicial</a>.</p>'],
 ['start','wifioff','O app funciona sem internet?','<p>Sim. Depois que você abre o NotaUp uma vez, ele fica guardado no aparelho e carrega mesmo offline. Só a leitura de fotos em <b>Atividades</b> e a pesquisa no Google precisam de conexão.</p>'],
 ['start','moon','Como ativo o modo escuro?','<p>Em <b>Configurações</b>, troque o tema para escuro. Ou peça ao assistente: <code>modo escuro</code> / <code>modo claro</code>.</p>'],
 ['notas','plus','Como adiciono uma disciplina?','<p>Na tela <b>Início</b>, toque em <b>+ Nova</b> em “Minhas Disciplinas” e digite o nome. Pelo assistente, diga: <code>cria a matéria Matemática</code>.</p><p>Se você lançar uma nota de uma matéria que ainda não existe, o assistente cria a matéria para você.</p>'],
@@ -445,7 +453,12 @@ document.querySelectorAll('.mt').forEach(m=>m.onclick=e=>{const b=e.target.close
 let ct;function toast(m){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);clearTimeout(ct);ct=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},2400)}
 
 /* instalar */
-const STEPS={ios:['Toque em <b>Abrir no app</b> pelo <b>Safari</b>','Toque em <b>Compartilhar</b> (quadrado com seta)','Escolha <b>Adicionar à Tela de Início</b>','Toque em <b>Adicionar</b> e pronto!'],and:['Toque em <b>Abrir no app</b> pelo <b>Chrome</b>','Toque no menu <b>⋮</b> no canto superior','Escolha <b>Instalar app</b>','Confirme em <b>Instalar</b> e pronto!']};
+const STEPS={ios:['Abra este site no <b>Safari</b>','Toque em <b>Compartilhar</b> (quadrado com seta)','Escolha <b>Adicionar à Tela de Início</b>','Pronto! O ícone <b>abre direto o app</b>'],and:['Abra este site no <b>Chrome</b>','Toque em <b>Instalar app</b> ou no menu <b>⋮</b>','Escolha <b>Instalar app</b>','Pronto! O ícone <b>abre direto o app</b>']};
+/* instalar com um toque (Android/computador); no iPhone só pelos passos acima */
+let bip=null;const inb=$('#inb');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();bip=e;inb.hidden=false});
+inb.onclick=async()=>{if(!bip)return;bip.prompt();const r=await bip.userChoice;bip=null;inb.hidden=true;if(r.outcome==='accepted')toast('NotaUp instalado! O ícone abre direto o app.')};
+addEventListener('appinstalled',()=>{inb.hidden=true});
 const seg=$('#seg'),stp=o=>{$('#steps').innerHTML=STEPS[o].map(s=>`<li><span>${s}</span></li>`).join('');seg.classList.toggle('r',o=='and');seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.o==o))};
 seg.onclick=e=>{const b=e.target.closest('button');if(b)stp(b.dataset.o)};stp(/Android/i.test(navigator.userAgent)?'and':'ios');
 
