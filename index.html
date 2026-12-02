@@ -13,8 +13,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#F7F5F0;--card:#FCFBF8;--sand:#E9E3D9;--sage:#A7B5A1;--green:#687B68;--ink:#393B35;--mut:#6f746a;--yel:#F3E2A0;--sh:0 10px 40px -12px #393B3533;--ez:cubic-bezier(.2,.8,.2,1);--bo:cubic-bezier(.3,1.5,.5,1)}
-:root[data-theme="dark"]{--bg:#393B35;--card:#454840;--sand:#555950;--ink:#F7F5F0;--mut:#C2C6B9;--green:#9DB19D;--sh:0 10px 40px -12px #0008}
+:root{--bg:#F7F5F0;--card:#FCFBF8;--sand:#E9E3D9;--sage:#A7B5A1;--green:#687B68;--ink:#393B35;--mut:#6f746a;--yel:#F3E2A0;--sh:0 10px 40px -12px #393B3533;--ez:cubic-bezier(.2,.8,.2,1);--bo:cubic-bezier(.3,1.5,.5,1);--icbg:#fff;--icc:#687B68}
+:root[data-theme="dark"]{--bg:#393B35;--card:#454840;--sand:#555950;--ink:#F7F5F0;--mut:#C2C6B9;--green:#9DB19D;--sh:0 10px 40px -12px #0008;--icbg:#5c6157;--icc:#fff}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;transition:background-color .5s,color .5s}
@@ -113,7 +113,7 @@ h1 em::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:10px;
 @keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}}
 @keyframes rise{from{opacity:0;transform:translateY(22px)}}
 .fl{position:absolute;background:var(--card);border:1px solid var(--sand);border-radius:16px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:var(--sh);display:flex;gap:8px;align-items:center;animation:float 5s ease-in-out infinite;transform:translateZ(60px)}
-.fl.a{top:90px;left:-70px;animation-delay:-1s}.fl.b2{bottom:130px;right:-60px;animation-delay:-2.5s}
+.fl.a{top:64px;left:-128px;animation-delay:-1s}.fl.b2{bottom:150px;right:-118px;animation-delay:-2.5s}
 .fl .ck{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px}
 .fl .ck .ic{stroke-width:3}.fl.b2 .ic{font-size:17px;color:var(--green)}
 
@@ -141,7 +141,8 @@ h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-1px;line-height:1.1;font-wei
 .q.flash{animation:flash 1.4s var(--ez)}
 @keyframes flash{30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 30%,transparent)}}
 .qh{width:100%;text-align:left;border:0;background:0;padding:18px 20px;display:flex;gap:14px;align-items:center;font-size:16px;font-weight:700;border-radius:20px;position:relative}
-.qi{width:38px;height:38px;border-radius:12px;background:var(--sand);display:grid;place-items:center;flex:none;color:var(--green);transition:transform .5s var(--bo),background-color .4s,color .4s}
+.qi,.why .e{background:var(--icbg);color:var(--icc);box-shadow:0 0 0 1.5px var(--sand),0 4px 12px -6px #393B3540}
+.qi{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;flex:none;transition:transform .5s var(--bo),background-color .4s,color .4s}
 .qi .ic{font-size:19px}
 .q.open .qi{transform:rotate(-8deg) scale(1.08);background:var(--sage);color:#393B35}
 .qt{flex:1}
@@ -190,7 +191,7 @@ mark{background:var(--yel);color:#393B35;border-radius:4px;padding:0 2px}
 .why div{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--sand);transition:transform .4s var(--ez),box-shadow .4s,background-color .5s}
 .why div:hover{transform:translateY(-4px);box-shadow:var(--sh)}
 .why b{display:block}.why p{color:var(--mut);font-size:14px}
-.why .e{width:42px;height:42px;border-radius:13px;background:var(--sand);color:var(--green);display:grid;place-items:center;transition:transform .5s var(--bo)}
+.why .e{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;transition:transform .5s var(--bo)}
 .why .e .ic{font-size:21px}.why div:hover .e{transform:rotate(-8deg) scale(1.1)}
 
 /* cta */
@@ -211,7 +212,8 @@ footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:13px}
 .toast.out{opacity:0;transform:translateY(14px);transition:.35s}
 @keyframes tin{from{opacity:0;transform:translateY(20px) scale(.9)}}
 
-@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px;gap:56px}.inst{grid-template-columns:1fr}.fl.a{left:-20px}.fl.b2{right:-14px}}
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px;gap:56px}.inst{grid-template-columns:1fr}}
+@media(max-width:620px){.fl{display:none}}
 @media(max-width:720px){
   /* perguntas em cartões 2×2; a aberta ocupa a linha inteira */
   .faq{gap:10px;grid-auto-flow:dense}
