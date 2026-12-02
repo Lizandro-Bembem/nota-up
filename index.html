@@ -1,18 +1,483 @@
 <!DOCTYPE html>
 <html lang="pt-BR"><head><meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
-    <title>NotaUp – Suas Notas, Sua Evolução</title>
-    <meta name="description" content="Acompanhe suas notas, médias e atividades com um assistente de voz.">
-    <meta name="theme-color" content="#F7F5F0">
-    <meta name="application-name" content="NotaUp">
-    <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-title" content="NotaUp"><meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="format-detection" content="telephone=no">
-    <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-    <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="style.css"></head><body><div id="app"></div>
-<noscript>O NotaUp precisa do JavaScript ativado para funcionar.</noscript>
-<script src="app.js"></script></body></html>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Central de Ajuda – NotaUp</title>
+<meta name="description" content="Tire suas dúvidas sobre o NotaUp: notas, médias, assistente de voz, calendário, atividades e segurança.">
+<meta name="theme-color" content="#F7F5F0">
+<link rel="icon" type="image/png" href="app/icon-192.png">
+<link rel="apple-touch-icon" href="app/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#F7F5F0;--card:#FCFBF8;--sand:#E9E3D9;--sage:#A7B5A1;--green:#687B68;--ink:#393B35;--mut:#6f746a;--yel:#F3E2A0;--sh:0 10px 40px -12px #393B3533;--ez:cubic-bezier(.2,.8,.2,1);--bo:cubic-bezier(.3,1.5,.5,1)}
+:root[data-theme="dark"]{--bg:#393B35;--card:#454840;--sand:#555950;--ink:#F7F5F0;--mut:#C2C6B9;--green:#9DB19D;--sh:0 10px 40px -12px #0008}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55;overflow-x:hidden;transition:background-color .5s,color .5s}
+a{color:inherit}button{font-family:inherit;color:inherit;cursor:pointer}
+.ic{width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+::selection{background:var(--sage);color:#393B35}
+:focus-visible{outline:2.5px solid var(--green);outline-offset:3px;border-radius:10px}
+
+/* fundo vivo */
+.blobs{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blobs i{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.blobs i:nth-child(1){width:46vmax;height:46vmax;background:var(--sage);top:-18vmax;left:-12vmax}
+.blobs i:nth-child(2){width:38vmax;height:38vmax;background:var(--sand);bottom:-14vmax;right:-10vmax;animation-duration:28s;animation-delay:-6s}
+.blobs i:nth-child(3){width:24vmax;height:24vmax;background:var(--yel);top:40%;left:55%;opacity:.28;animation-duration:34s;animation-delay:-12s}
+:root[data-theme="dark"] .blobs i{opacity:.22}
+@keyframes drift{33%{transform:translate(6vw,4vh) scale(1.08)}66%{transform:translate(-4vw,8vh) scale(.94)}100%{transform:translate(3vw,-5vh) scale(1.04)}}
+
+.prog{position:fixed;top:0;left:0;height:3px;width:100%;background:var(--green);transform-origin:left;transform:scaleX(0);z-index:60}
+
+/* topo */
+header{position:sticky;top:0;z-index:50;transition:background-color .4s,box-shadow .4s}
+header.sc{background:color-mix(in srgb,var(--bg) 78%,transparent);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--sand)}
+.top{display:flex;align-items:center;justify-content:space-between;height:68px;gap:10px}
+.logo{display:flex;align-items:center;gap:9px;font-weight:800;font-size:21px;letter-spacing:-.5px;text-decoration:none}
+.logo img{width:34px;height:auto;transition:transform .6s var(--bo)}.logo:hover img{transform:rotate(-12deg) scale(1.1)}
+.logo small{font-weight:600;font-size:13px;color:var(--mut);letter-spacing:0;margin-left:2px}
+.tr{display:flex;gap:10px;align-items:center}
+.open{display:inline-flex;align-items:center;gap:7px;text-decoration:none;font-weight:700;font-size:14px;padding:10px 16px;border-radius:14px;background:var(--ink);color:var(--bg);transition:transform .25s var(--bo),box-shadow .3s,background-color .5s,color .5s;white-space:nowrap}
+.open .ic{font-size:16px;transition:transform .4s var(--bo)}
+.open:hover{transform:translateY(-2px);box-shadow:var(--sh)}.open:hover .ic{transform:translate(2px,-2px)}.open:active{transform:scale(.95)}
+.thm{width:44px;height:44px;border-radius:14px;border:1.5px solid var(--sand);background:var(--card);display:grid;place-items:center;position:relative;overflow:hidden;flex:none;transition:transform .25s var(--bo),background-color .5s,border-color .5s}
+.thm:active{transform:scale(.9)}
+.thm .ic{font-size:20px;position:absolute;transition:transform .6s var(--bo),opacity .4s}
+.thm .mo{transform:translateY(30px) rotate(-90deg);opacity:0}
+:root[data-theme="dark"] .thm .su{transform:translateY(-30px) rotate(90deg);opacity:0}
+:root[data-theme="dark"] .thm .mo{transform:none;opacity:1}
+
+/* hero */
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;padding:56px 0 40px}
+.tag{display:inline-flex;align-items:center;gap:8px;background:var(--card);border:1px solid var(--sand);border-radius:99px;padding:6px 14px 6px 8px;font-size:13px;font-weight:600;color:var(--mut)}
+.tag b{width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#dfe9da,var(--sage) 45%,var(--green));animation:breathe 3.2s ease-in-out infinite}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.05;letter-spacing:-2px;font-weight:800;margin:18px 0 14px}
+h1 .w{display:inline-block;animation:wordin .8s var(--ez) backwards}
+h1 em{font-style:normal;color:var(--green);position:relative;display:inline-block}
+h1 em::after{content:'';position:absolute;left:0;right:0;bottom:4px;height:10px;background:var(--sage);opacity:.45;border-radius:6px;z-index:-1;transform-origin:left;animation:grow 1s var(--ez) .9s backwards}
+@keyframes wordin{from{opacity:0;transform:translateY(40px) rotate(4deg);filter:blur(6px)}}
+@keyframes grow{from{transform:scaleX(0)}}
+.lead{font-size:18px;color:var(--mut);max-width:520px;animation:rise .8s var(--ez) .5s backwards}
+.srch{margin-top:26px;position:relative;max-width:540px;animation:rise .8s var(--ez) .65s backwards}
+.srch input{width:100%;font:inherit;font-size:17px;font-weight:500;padding:18px 54px;border-radius:20px;border:1.5px solid var(--sand);background:var(--card);color:var(--ink);box-shadow:var(--sh);transition:border-color .3s,box-shadow .4s,transform .4s var(--ez),background-color .5s}
+.srch input:focus{outline:0;border-color:var(--green);box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 18%,transparent),var(--sh);transform:translateY(-2px)}
+.srch input::placeholder{color:var(--mut);opacity:.7}
+.srch>.ic{position:absolute;left:19px;top:50%;font-size:20px;transform:translateY(-50%);color:var(--mut);pointer-events:none;stroke-width:2.2}
+.clr{position:absolute;right:12px;top:50%;width:34px;height:34px;border-radius:11px;border:0;background:var(--sand);display:grid;place-items:center;transform:translateY(-50%) scale(0);transition:transform .35s var(--bo)}
+.clr .ic{font-size:16px}
+.srch.has .clr{transform:translateY(-50%) scale(1)}
+.hint{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;font-size:13px;color:var(--mut);align-items:center;animation:rise .8s var(--ez) .8s backwards}
+.hint button{border:1px solid var(--sage);background:transparent;border-radius:12px;padding:5px 11px;font-size:12.5px;font-weight:600;transition:background-color .25s,transform .25s var(--bo)}
+.hint button:hover{background:var(--sand);transform:translateY(-2px)}
+
+/* celular */
+.phw{perspective:1200px;display:flex;justify-content:center}
+.ph{width:290px;height:580px;border-radius:44px;background:var(--ink);padding:11px;box-shadow:0 40px 80px -30px #393B3577,0 0 0 1px #0002;transform-style:preserve-3d;transition:transform .5s var(--ez);animation:float 6s ease-in-out infinite;position:relative}
+:root[data-theme="dark"] .ph{background:#22231f}
+@keyframes float{50%{translate:0 -14px}}
+.scr{height:100%;border-radius:34px;background:var(--bg);overflow:hidden;position:relative;padding:40px 16px 16px;display:flex;flex-direction:column;gap:10px;font-size:12px}
+.scr::before{content:'';position:absolute;top:9px;left:50%;width:84px;height:22px;border-radius:12px;background:var(--ink);translate:-50% 0}
+:root[data-theme="dark"] .scr::before{background:#22231f}
+.stb{position:absolute;top:11px;left:24px;right:20px;height:18px;display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:-.2px}
+.stb .r{display:flex;align-items:center;gap:5px;font-size:11px}
+.stb .wf{width:15px;height:15px;stroke-width:2.4}
+.bat{display:flex;align-items:center;gap:1px}
+.bat i{width:22px;height:11px;border:1.5px solid currentColor;border-radius:3.5px;padding:1.5px;display:block}
+.bat i::after{content:'';display:block;height:100%;background:currentColor;border-radius:1.5px}
+.bat::after{content:'';width:2px;height:4px;background:currentColor;border-radius:0 1px 1px 0;opacity:.6}
+.mc{background:var(--card);border-radius:16px;padding:12px;box-shadow:0 1px 0 var(--sand);animation:rise .7s var(--ez) backwards}
+.mc:nth-of-type(2){animation-delay:.25s}
+.mut{color:var(--mut)}.big{font-size:32px;font-weight:800;letter-spacing:-1.5px;line-height:1.1}
+.mr{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-weight:600}
+.mr .pl{background:var(--sand);border-radius:9px;padding:2px 8px;font-weight:700}
+.bar{height:6px;background:var(--sand);border-radius:9px;overflow:hidden;margin-top:4px}
+.bar i{display:block;height:100%;background:var(--green);border-radius:9px;transform-origin:left;animation:grow 1.2s var(--ez) backwards}
+.vpm{margin-top:auto;background:var(--card);border-radius:18px;padding:12px;border:1px solid var(--sand);box-shadow:0 8px 28px #0002;animation:rise .7s var(--ez) .7s backwards}
+.orbr{display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:8px}
+.orb{width:26px;height:26px;border-radius:50%;flex:none;background:radial-gradient(circle at 30% 30%,#dfe9da,var(--sage) 45%,var(--green));animation:breathe 3.2s ease-in-out infinite}
+.orb.talk{animation:talk .5s ease-in-out infinite}
+@keyframes breathe{50%{transform:scale(1.1)}}@keyframes talk{50%{transform:scale(1.2);box-shadow:0 0 0 8px #687B6826}}
+.chat{display:flex;flex-direction:column;gap:6px;min-height:118px;justify-content:flex-end}
+.b{padding:7px 10px;border-radius:12px;max-width:88%;width:fit-content;animation:pop .4s var(--bo) backwards}
+.b.u{background:var(--sand);margin-left:auto}.b.j{background:var(--sage);color:#393B35}
+.b.dots{display:flex;gap:4px;padding:10px 12px}.b.dots i{width:6px;height:6px;border-radius:50%;background:#393B35;opacity:.4;animation:dt 1s ease-in-out infinite}
+.b.dots i:nth-child(2){animation-delay:.15s}.b.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dt{40%{transform:translateY(-4px);opacity:1}}
+@keyframes pop{from{opacity:0;transform:translateY(10px) scale(.9)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px)}}
+.fl{position:absolute;background:var(--card);border:1px solid var(--sand);border-radius:16px;padding:10px 14px;font-size:13px;font-weight:700;box-shadow:var(--sh);display:flex;gap:8px;align-items:center;animation:float 5s ease-in-out infinite;transform:translateZ(60px)}
+.fl.a{top:90px;left:-70px;animation-delay:-1s}.fl.b2{bottom:130px;right:-60px;animation-delay:-2.5s}
+.fl .ck{width:22px;height:22px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:13px}
+.fl .ck .ic{stroke-width:3}.fl.b2 .ic{font-size:17px;color:var(--green)}
+
+/* seções */
+section{padding:56px 0}
+.sh{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:26px}
+h2{font-size:clamp(26px,3.6vw,38px);letter-spacing:-1px;line-height:1.1;font-weight:800}
+.sh p{color:var(--mut);max-width:420px}
+
+/* categorias: arrastáveis com mouse e dedo */
+.cats{--ml:0px;--mr:0px;display:flex;gap:6px;background:var(--sand);padding:5px;border-radius:18px;overflow-x:auto;scrollbar-width:none;position:relative;margin-bottom:22px;cursor:grab;user-select:none;-webkit-user-select:none;touch-action:pan-x pan-y;overscroll-behavior-x:contain;-webkit-mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 calc(100% - var(--mr)),transparent);mask-image:linear-gradient(90deg,transparent,#000 var(--ml),#000 calc(100% - var(--mr)),transparent);transition:background-color .5s}
+.cats::-webkit-scrollbar{display:none}
+.cats.drag{cursor:grabbing}.cats.drag button{pointer-events:none}
+.cats button{position:relative;z-index:1;border:0;background:0;padding:10px 16px;border-radius:13px;font-weight:600;font-size:14px;white-space:nowrap;display:flex;gap:8px;align-items:center;cursor:inherit;transition:color .3s}
+.cats button .ic{font-size:17px;transition:transform .5s var(--bo)}
+.cats button.on{font-weight:700}.cats button.on .ic{color:var(--green);transform:scale(1.15) rotate(-6deg)}
+.cats .th{position:absolute;top:5px;bottom:5px;left:0;background:var(--card);border-radius:13px;box-shadow:0 2px 8px #0002;transition:transform .5s var(--bo),width .5s var(--bo),background-color .5s}
+
+/* faq: duas colunas */
+.faq{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+.q{background:var(--card);border-radius:20px;box-shadow:0 1px 0 var(--sand);border:1.5px solid transparent;transition:border-color .35s,box-shadow .4s,transform .4s var(--ez),background-color .5s}
+.q:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.q.open{border-color:var(--sage);box-shadow:var(--sh)}
+.q.hide{display:none}
+.q.flash{animation:flash 1.4s var(--ez)}
+@keyframes flash{30%{box-shadow:0 0 0 6px color-mix(in srgb,var(--green) 30%,transparent)}}
+.qh{width:100%;text-align:left;border:0;background:0;padding:18px 20px;display:flex;gap:14px;align-items:center;font-size:16px;font-weight:700;border-radius:20px;position:relative}
+.qi{width:38px;height:38px;border-radius:12px;background:var(--sand);display:grid;place-items:center;flex:none;color:var(--green);transition:transform .5s var(--bo),background-color .4s,color .4s}
+.qi .ic{font-size:19px}
+.q.open .qi{transform:rotate(-8deg) scale(1.08);background:var(--sage);color:#393B35}
+.qt{flex:1}
+.pm{width:26px;height:26px;flex:none;position:relative}
+.pm::before,.pm::after{content:'';position:absolute;left:5px;right:5px;top:12px;height:2.5px;border-radius:2px;background:var(--green);transition:transform .5s var(--bo)}
+.pm::after{transform:rotate(90deg)}.q.open .pm::after{transform:rotate(0)}.q.open .pm::before{transform:rotate(180deg)}
+.qa{display:grid;grid-template-rows:0fr;transition:grid-template-rows .55s var(--ez)}
+.q.open .qa{grid-template-rows:1fr}
+.qa>div{overflow:hidden;min-height:0}
+.qa .in{padding:0 20px 20px 72px;color:var(--mut);opacity:0;transform:translateY(-8px);transition:opacity .3s,transform .4s var(--ez)}
+.q.open .qa .in{opacity:1;transform:none;transition-delay:.12s}
+.in p+p,.in p+ul,.in ul+p{margin-top:10px}.in ul{padding-left:18px}.in li{margin:4px 0}.in b{color:var(--ink)}
+.in code{background:var(--sand);color:var(--ink);border-radius:8px;padding:2px 7px;font-family:inherit;font-weight:600;font-size:.94em}
+mark{background:var(--yel);color:#393B35;border-radius:4px;padding:0 2px}
+.none{text-align:center;padding:40px 20px;color:var(--mut);display:none}
+.none.on{display:block;animation:rise .5s var(--ez)}
+.none .orb{width:54px;height:54px;margin:0 auto 14px}
+
+/* comandos */
+.mq{overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);padding:6px 0}
+.mt{display:flex;gap:12px;width:max-content;animation:mq 40s linear infinite}
+.mq.r .mt{animation-direction:reverse;animation-duration:46s}
+.mq:hover .mt{animation-play-state:paused}
+@keyframes mq{to{transform:translateX(-50%)}}
+.mt button{border:1.5px solid var(--sand);background:var(--card);border-radius:16px;padding:12px 18px;font-weight:600;font-size:15px;display:flex;gap:9px;align-items:center;white-space:nowrap;transition:transform .3s var(--bo),border-color .3s,background-color .5s}
+.mt button .ic{font-size:16px;color:var(--green)}
+.mt button:hover{transform:translateY(-3px) scale(1.03);border-color:var(--sage)}
+.mt button.cp{border-color:var(--green)}
+
+/* instalar: passos e vantagens em 2×2 */
+.inst{display:grid;grid-template-columns:1fr 1fr;gap:28px;align-items:start}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--sand);border-radius:14px;padding:4px;position:relative;max-width:320px;transition:background-color .5s}
+.seg button{position:relative;z-index:1;border:0;background:0;padding:10px;font-weight:600;font-size:14px;border-radius:10px;display:flex;gap:7px;align-items:center;justify-content:center}
+.seg button .ic{font-size:16px}
+.seg .th{position:absolute;top:4px;bottom:4px;left:4px;width:calc(50% - 4px);background:var(--card);border-radius:10px;box-shadow:0 1px 4px #0002;transition:transform .45s var(--bo),background-color .5s}
+.seg.r .th{transform:translateX(100%)}
+.steps{list-style:none;margin-top:20px;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:s}
+.steps li{display:flex;flex-direction:column;gap:10px;background:var(--card);border-radius:18px;padding:16px;box-shadow:0 1px 0 var(--sand);counter-increment:s;animation:rise .5s var(--ez) backwards;transition:background-color .5s,transform .4s var(--ez)}
+.steps li:hover{transform:translateY(-3px)}
+.steps li::before{content:counter(s);width:32px;height:32px;flex:none;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-weight:800}
+:root[data-theme="dark"] .steps li::before{color:#393B35}
+.steps li:nth-child(2){animation-delay:.08s}.steps li:nth-child(3){animation-delay:.16s}.steps li:nth-child(4){animation-delay:.24s}
+.why{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.why div{background:var(--card);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;box-shadow:0 1px 0 var(--sand);transition:transform .4s var(--ez),box-shadow .4s,background-color .5s}
+.why div:hover{transform:translateY(-4px);box-shadow:var(--sh)}
+.why b{display:block}.why p{color:var(--mut);font-size:14px}
+.why .e{width:42px;height:42px;border-radius:13px;background:var(--sand);color:var(--green);display:grid;place-items:center;transition:transform .5s var(--bo)}
+.why .e .ic{font-size:21px}.why div:hover .e{transform:rotate(-8deg) scale(1.1)}
+
+/* cta */
+.cta{background:var(--ink);color:var(--bg);border-radius:32px;padding:48px 32px;text-align:center;position:relative;overflow:hidden;transition:background-color .5s}
+:root[data-theme="dark"] .cta{background:var(--card);color:var(--ink)}
+.cta::before{content:'';position:absolute;width:420px;height:420px;border-radius:50%;background:var(--green);filter:blur(90px);opacity:.45;top:-220px;left:50%;translate:-50% 0;animation:breathe 6s ease-in-out infinite}
+.cta>*{position:relative}
+.cta p{opacity:.8;margin:10px auto 24px;max-width:460px}
+.cta a{display:inline-flex;gap:8px;align-items:center;text-decoration:none;font-weight:700;padding:15px 26px;border-radius:18px;background:var(--sage);color:#393B35;transition:transform .3s var(--bo),box-shadow .3s}
+.cta a:hover{transform:translateY(-3px) scale(1.03);box-shadow:0 12px 30px -10px #000a}
+.cta a .ic{font-size:18px;stroke-width:2.4;transition:transform .4s var(--bo)}.cta a:hover .ic{transform:translateX(4px)}
+footer{padding:34px 0 46px;text-align:center;color:var(--mut);font-size:13px}
+
+.rv{opacity:0;transform:translateY(34px);transition:opacity .8s var(--ez),transform .9s var(--ez);transition-delay:var(--d,0s)}
+.rv.vis{opacity:1;transform:none}
+
+.toast{position:fixed;left:50%;bottom:24px;background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:16px;font-weight:600;font-size:14px;z-index:90;translate:-50% 0;max-width:calc(100% - 32px);animation:tin .4s var(--bo)}
+.toast.out{opacity:0;transform:translateY(14px);transition:.35s}
+@keyframes tin{from{opacity:0;transform:translateY(20px) scale(.9)}}
+
+@media(max-width:860px){.hero{grid-template-columns:1fr;padding-top:28px;gap:56px}.inst{grid-template-columns:1fr}.fl.a{left:-20px}.fl.b2{right:-14px}}
+@media(max-width:720px){
+  /* perguntas em cartões 2×2; a aberta ocupa a linha inteira */
+  .faq{gap:10px;grid-auto-flow:dense}
+  .q.open{grid-column:1/-1}
+  .qh{flex-direction:column;align-items:flex-start;gap:12px;padding:14px 14px 16px;font-size:14px;line-height:1.3;min-height:122px}
+  .pm{position:absolute;top:14px;right:10px;width:22px;height:22px}.pm::before,.pm::after{top:10px;left:4px;right:4px}
+  .qt{padding-right:4px}
+  .qa .in{padding:0 16px 16px;font-size:14.5px}
+}
+@media(max-width:560px){.wrap{padding:0 16px}.logo small{display:none}.open{padding:9px 12px;font-size:13px}.ph{width:260px;height:530px}.fl{display:none}h1{letter-spacing:-1.2px}
+  .steps,.why{gap:10px}.steps li,.why div{padding:14px;font-size:14px}.why p{font-size:13px}.cta{padding:40px 20px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style></head>
+<body>
+<div class="blobs" aria-hidden="true"><i></i><i></i><i></i></div>
+<div class="prog" id="prog"></div>
+
+<header id="hd"><div class="wrap top">
+  <a class="logo" href="#"><img id="lg" src="app/logo.png" alt="">NotaUp<small>Ajuda</small></a>
+  <div class="tr">
+    <a class="open" href="app/"><span>Abrir no app</span><i data-i="out"></i></a>
+    <button class="thm" id="thm" aria-label="Alternar tema claro/escuro"><i data-i="sun" class="su"></i><i data-i="moon" class="mo"></i></button>
+  </div>
+</div></header>
+
+<main>
+<div class="wrap hero">
+  <div>
+    <span class="tag"><b></b>Central de Ajuda</span>
+    <h1 id="h1">Como podemos te <em>ajudar</em> hoje?</h1>
+    <p class="lead">Tudo sobre notas, médias, o assistente de voz, lembretes e a segurança do seu NotaUp — em um só lugar.</p>
+    <div class="srch" id="srch">
+      <i data-i="search"></i>
+      <input id="q" type="search" placeholder="Pesquise uma dúvida…" autocomplete="off" aria-label="Pesquisar dúvidas">
+      <button class="clr" id="clr" aria-label="Limpar pesquisa"><i data-i="x"></i></button>
+    </div>
+    <div class="hint">Populares:
+      <button data-s="média">Cálculo da média</button><button data-s="voz">Assistente de voz</button><button data-s="senha">Esqueci a senha</button>
+    </div>
+  </div>
+  <div class="phw"><div class="ph" id="ph" aria-hidden="true">
+    <div class="scr">
+      <div class="stb"><span id="clk">9:41</span><span class="r"><i data-i="wifi" class="wf"></i>100%<span class="bat"><i></i></span></span></div>
+      <div class="mc"><div class="mut">Média Geral</div><div class="big" id="cnt">0,0</div><div class="mut">4 disciplinas em acompanhamento</div></div>
+      <div class="mc">
+        <div class="mr">Matemática<span class="pl">8,6</span></div><div class="bar"><i style="width:86%;animation-delay:.6s"></i></div>
+        <div class="mr">Português<span class="pl">7,9</span></div><div class="bar"><i style="width:79%;animation-delay:.75s"></i></div>
+        <div class="mr">História<span class="pl">8,8</span></div><div class="bar"><i style="width:88%;animation-delay:.9s"></i></div>
+      </div>
+      <div class="vpm"><div class="orbr"><span class="orb" id="orb"></span>Jarvis</div><div class="chat" id="chat"></div></div>
+    </div>
+    <div class="fl a"><span class="ck"><i data-i="check"></i></span>Nota salva!</div>
+    <div class="fl b2"><i data-i="cal"></i>Prova amanhã</div>
+  </div></div>
+</div>
+
+<section id="faq"><div class="wrap">
+  <div class="sh rv"><h2>Perguntas frequentes</h2><p>Escolha um tema (arraste para ver todos) ou pesquise acima. Toque em uma pergunta para ver a resposta.</p></div>
+  <div class="cats rv" id="cats" role="tablist"><span class="th" id="cth"></span></div>
+  <div class="faq" id="list"></div>
+  <div class="none" id="none"><div class="orb"></div><b>Não encontrei nada sobre isso.</b><p>Tente outras palavras, como “nota”, “lembrete” ou “Face ID”.</p></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="sh rv"><h2>Fale com o assistente</h2><p>Toque no microfone do app e diga um destes comandos. Clique em um exemplo para copiar.</p></div>
+  <div class="mq rv"><div class="mt" id="m1"></div></div>
+  <div class="mq r rv" style="--d:.1s;margin-top:10px"><div class="mt" id="m2"></div></div>
+</div></section>
+
+<section id="instalar"><div class="wrap inst">
+  <div class="rv">
+    <h2>Instale na tela inicial</h2>
+    <p style="color:var(--mut);margin:10px 0 20px">O NotaUp é um app web: instale em segundos, sem loja de aplicativos, e use até sem internet.</p>
+    <div class="seg" id="seg"><span class="th"></span><button class="on" data-o="ios"><i data-i="apple"></i>iPhone</button><button data-o="and"><i data-i="phone"></i>Android</button></div>
+    <ol class="steps" id="steps"></ol>
+  </div>
+  <div class="why rv" style="--d:.15s">
+    <div><span class="e"><i data-i="wifioff"></i></span><span><b>Funciona offline</b><p>Depois de aberto uma vez, o app carrega mesmo sem conexão.</p></span></div>
+    <div><span class="e"><i data-i="shield"></i></span><span><b>Seus dados ficam com você</b><p>Notas e tarefas são salvas no próprio aparelho.</p></span></div>
+    <div><span class="e"><i data-i="face"></i></span><span><b>Entre com Face ID</b><p>Proteja o app com senha e biometria.</p></span></div>
+    <div><span class="e"><i data-i="bell"></i></span><span><b>Lembretes de provas</b><p>Avisos antes da entrega e para lançar a nota.</p></span></div>
+  </div>
+</div></section>
+
+<section><div class="wrap"><div class="cta rv">
+  <h2>Ainda com dúvida?</h2>
+  <p>Pergunte direto ao assistente do app: diga “o que você sabe fazer?” e ele te mostra tudo o que pode fazer por você.</p>
+  <a href="app/">Abrir no app<i data-i="arrow"></i></a>
+</div></div></section>
+</main>
+<footer>NotaUp · Suas Notas, Sua Evolução</footer>
+
+<script>
+const $=s=>document.querySelector(s),R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+/* ícones (traço 2px, estilo do app) */
+const I={
+all:'<path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9zM19 16l.7 1.8 1.8.7-1.8.7L19 21l-.7-1.8-1.8-.7 1.8-.7z"/>',
+flag:'<path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/>',
+chart:'<path d="M4 20V10M10 20V4M16 20v-8M22 20H2"/>',
+mic:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>',
+cal:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+caldate:'<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4M7.5 14h3M7.5 17.5h6"/>',
+doc:'<path d="M4 4h12l4 4v12H4z"/><path d="M16 4v4h4M8 13h8M8 17h5"/>',
+lock:'<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+info:'<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/>',
+user:'<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',
+phone:'<rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/>',
+apple:'<path d="M12 7c1-2 3-3 4.5-3-.2 1.6-1.2 3-3 3.4M16.5 8.2c-1.6 0-2.6.9-4.5.9s-2.6-.9-4.2-.9C5.6 8.2 4 10 4 13c0 4 2.7 8 4.6 8 1.3 0 1.8-.8 3.4-.8s2 .8 3.4.8c1.5 0 2.9-2.2 3.6-4.2-1.8-.8-2.6-2.2-2.6-4 0-1.6.9-2.8 2-3.5-.8-.8-1.9-1.1-2.9-1.1z"/>',
+wifioff:'<path d="M3 3l18 18M8.5 16.4a5 5 0 0 1 7 0M5 12.6a10 10 0 0 1 4.8-2.5M19 12.6a10 10 0 0 0-2.3-1.7M2 8.9a15 15 0 0 1 4.3-2.7M22 8.9A15 15 0 0 0 10.6 5M12 20h.01"/>',
+wifi:'<path d="M2 8.9a15 15 0 0 1 20 0M5 12.6a10 10 0 0 1 14 0M8.5 16.4a5 5 0 0 1 7 0M12 20h.01"/>',
+moon:'<path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/>',
+sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.5 1.5M17.5 17.5 19 19M19 5l-1.5 1.5M6.5 17.5 5 19"/>',
+plus:'<rect x="3" y="3" width="18" height="18" rx="5"/><path d="M12 8v8M8 12h8"/>',
+pencil:'<path d="M4 20h4L19 9l-4-4L4 16zM13.5 6.5l4 4"/>',
+calc:'<rect x="5" y="2" width="14" height="20" rx="2.5"/><path d="M8.5 6.5h7M8.5 11h.01M12 11h.01M15.5 11h.01M8.5 14.5h.01M12 14.5h.01M15.5 14.5h.01M8.5 18h7"/>',
+target:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/>',
+trend:'<path d="M3 17l6-6 4 4 8-8M15 7h6v6"/>',
+trash:'<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+list:'<path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/>',
+chat:'<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/>',
+smile:'<circle cx="12" cy="12" r="9"/><path d="M8.5 14a4 4 0 0 0 7 0M9 9.5h.01M15 9.5h.01"/>',
+volx:'<path d="M11 5 6 9H3v6h3l5 4zM22 9l-6 6M16 9l6 6"/>',
+bell:'<path d="M6 8a6 6 0 0 1 12 0c0 7 3 8 3 8H3s3-1 3-8M10.3 21a2 2 0 0 0 3.4 0"/>',
+clock:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+camera:'<path d="M4 8h3l2-3h6l2 3h3v12H4z"/><circle cx="12" cy="13.5" r="3.5"/>',
+image:'<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m21 16-5-5-9 9"/>',
+key:'<circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M17 6l3 3M15 8l2 2"/>',
+face:'<path d="M3 8V5a2 2 0 0 1 2-2h3M16 3h3a2 2 0 0 1 2 2v3M21 16v3a2 2 0 0 1-2 2h-3M8 21H5a2 2 0 0 1-2-2v-3M9 9v1.5M15 9v1.5M12 9v4h-1M9 16.5a4.5 4.5 0 0 0 6 0"/>',
+alert:'<path d="M12 3 22 21H2z"/><path d="M12 10v4M12 17.5v.5"/>',
+db:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/>',
+receipt:'<path d="M5 3h14v18l-3-2-2 2-2-2-2 2-2-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+shield:'<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="m9 12 2 2 4-4"/>',
+search:'<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>',
+x:'<path d="M6 6l12 12M18 6 6 18"/>',
+check:'<path d="m5 12 5 5 9-10"/>',
+arrow:'<path d="M5 12h14M13 6l6 6-6 6"/>',
+out:'<path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/>'};
+const ic=n=>`<svg class="ic" viewBox="0 0 24 24" aria-hidden="true">${I[n]}</svg>`;
+const fillIcons=r=>r.querySelectorAll('i[data-i]').forEach(el=>{const t=document.createElement('template');t.innerHTML=ic(el.dataset.i);const s=t.content.firstChild;if(el.className)s.classList.add(...el.classList);el.replaceWith(s)});
+
+const C=[['all','all','Todas'],['start','flag','Primeiros passos'],['notas','chart','Notas e médias'],['voz','mic','Assistente de voz'],['cal','cal','Calendário e lembretes'],['ativ','doc','Atividades'],['seg','lock','Segurança e dados']];
+const F=[
+['start','info','O que é o NotaUp?','<p>O NotaUp é um app para acompanhar suas <b>notas, médias e atividades</b> da escola ou faculdade. Ele calcula suas médias automaticamente, mostra quanto falta para passar, lembra das provas e tem um <b>assistente de voz</b> que faz tudo isso por comando falado.</p>'],
+['start','user','Como crio meu perfil?','<p>Na primeira vez que você abre o app, basta informar <b>seu nome</b> e o <b>apelido do assistente</b> (por exemplo, “Jarvis”). Não precisa de cadastro em site nenhum: tudo fica no seu aparelho.</p><p>Depois você pode trocar foto, nome e apelido em <b>Configurações → Seu perfil</b>.</p>'],
+['start','phone','Como instalo o app no celular?','<p>O NotaUp é um app web, então ele é instalado pelo navegador:</p><ul><li><b>iPhone:</b> toque em <b>Abrir no app</b> pelo Safari, depois em <b>Compartilhar</b> e em <b>Adicionar à Tela de Início</b>.</li><li><b>Android:</b> toque em <b>Abrir no app</b> pelo Chrome, depois no menu <b>⋮</b> e em <b>Instalar app</b>.</li></ul><p>Veja o passo a passo em <a href="#instalar">Instale na tela inicial</a>.</p>'],
+['start','wifioff','O app funciona sem internet?','<p>Sim. Depois que você abre o NotaUp uma vez, ele fica guardado no aparelho e carrega mesmo offline. Só a leitura de fotos em <b>Atividades</b> e a pesquisa no Google precisam de conexão.</p>'],
+['start','moon','Como ativo o modo escuro?','<p>Em <b>Configurações</b>, troque o tema para escuro. Ou peça ao assistente: <code>modo escuro</code> / <code>modo claro</code>.</p>'],
+['notas','plus','Como adiciono uma disciplina?','<p>Na tela <b>Início</b>, toque em <b>+ Nova</b> em “Minhas Disciplinas” e digite o nome. Pelo assistente, diga: <code>cria a matéria Matemática</code>.</p><p>Se você lançar uma nota de uma matéria que ainda não existe, o assistente cria a matéria para você.</p>'],
+['notas','pencil','Como lanço uma nota?','<p>Abra a disciplina e toque em <b>Adicionar nota</b>. Informe a descrição (ex.: “Prova 1”), a <b>unidade</b>, a <b>nota</b> que você tirou e a <b>pontuação</b> (quantos pontos a atividade vale).</p><p>A nota não pode ser maior que o valor. Por voz: <code>tirei 8 na prova de Português</code> ou <code>tirei 7 de 10 no trabalho de História na segunda unidade</code>.</p>'],
+['notas','calc','Como a média é calculada?','<p>O NotaUp trabalha com <b>3 unidades</b> por disciplina:</p><ul><li><b>Média da unidade:</b> soma dos pontos que você tirou ÷ soma dos pontos que as atividades valiam × 10. Ex.: 8 de 10 + 15 de 20 = 23/30 → <b>7,7</b>.</li><li><b>Média da disciplina:</b> média das unidades que já têm nota.</li><li><b>Média geral:</b> média de todas as disciplinas.</li></ul>'],
+['notas','target','Como mudo a média de aprovação?','<p>Em <b>Configurações</b> você define a <b>média de aprovação</b> (padrão 7,0), válida para todas as matérias, e também a <b>média de aprovação por unidade</b>.</p><p>Por voz: <code>muda a média para 6</code>. As cores das notas (verde ou vermelho) se ajustam na hora.</p>'],
+['notas','trend','Como sei quanto falta para passar?','<p>Abaixo de cada disciplina o app mostra, por exemplo, <b>“Precisa de 6,5 em cada unidade restante”</b> ou <b>“Média já garantida ✓”</b>. O cálculo considera as unidades que ainda faltam.</p><p>Pergunte ao assistente: <code>quanto falta pra passar em Inglês?</code></p>'],
+['notas','caldate','Para que servem as datas das unidades?','<p>Em <b>Configurações</b> você informa o início e o fim de cada unidade (dia/mês, ex.: <code>15/03</code>). Assim o app sabe a que unidade cada nota e tarefa pertence.</p>'],
+['notas','trash','Como apago uma nota ou disciplina?','<p>Abra a disciplina e use a opção de excluir na nota ou na própria disciplina. Por voz: <code>apaga a última nota</code> ou <code>exclui a matéria Química</code> — o assistente pede confirmação antes de excluir uma disciplina com todas as notas.</p>'],
+['notas','list','O que aparece no Histórico?','<p>O <b>Histórico</b> mostra seu desempenho por disciplina (média de cada uma) e a lista de todas as notas lançadas, com tipo, unidade e data.</p>'],
+['voz','mic','Como uso o assistente de voz?','<p>Toque no botão do <b>microfone</b> e fale normalmente. Você pode chamar o assistente pelo apelido que escolheu: <code>Oi, Jarvis, tirei 9 em Química</code>.</p><p>Se o seu navegador não reconhece voz, dá para <b>digitar o comando</b> na mesma caixa.</p>'],
+['voz','chat','Quais comandos o assistente entende?','<ul><li><code>tirei 8 na prova de Português</code></li><li><code>cria a matéria Biologia</code></li><li><code>prova de História dia 15/03 valendo 10</code></li><li><code>o que temos para hoje?</code></li><li><code>como estou indo?</code> · <code>qual minha melhor média?</code></li><li><code>quanto falta pra passar em Inglês?</code></li><li><code>abre o calendário</code> · <code>modo escuro</code></li><li><code>muda a média para 6</code> · <code>apaga a última nota</code></li></ul>'],
+['voz','smile','Posso mudar o jeito que o assistente fala?','<p>Sim! Em <b>Configurações</b> escolha o estilo <b>Amigo</b> (descontraído) ou <b>Formal</b> (direto e objetivo). Por voz: <code>seja formal</code> ou <code>fala como amigo</code>.</p><p>Em <b>Voz do assistente</b> você também escolhe a voz, a velocidade e pode testar antes.</p>'],
+['voz','volx','O assistente não fala ou não me ouve. O que faço?','<ul><li>Confira o <b>volume</b> e se o celular não está no <b>modo silencioso</b>.</li><li>Se aparecer “o navegador bloqueou a voz”, toque na tela e tente de novo.</li><li>Permita o uso do <b>microfone</b> para o site nas configurações do navegador.</li><li>Em <b>Configurações → Voz do assistente</b>, troque a voz e use o botão de teste.</li><li>Alguns navegadores não têm reconhecimento de voz: nesse caso, digite o comando.</li></ul>'],
+['cal','cal','Como agendo uma prova ou trabalho?','<p>Na aba <b>Calendário</b>, escolha o dia e toque para criar uma tarefa: tipo (prova, trabalho, atividade, projeto, teste), disciplina, descrição e quantos pontos vale.</p><p>Por voz: <code>prova de Matemática amanhã valendo 10</code>. Se faltar a data, o assistente pergunta.</p>'],
+['cal','bell','Como funcionam os lembretes?','<p>Ative as notificações em <b>Configurações</b> e permita no navegador. Você recebe um aviso <b>3 dias antes</b> da entrega e outro <b>às 18h do dia</b>, lembrando de lançar a nota.</p><p>No celular, o app precisa estar instalado na tela inicial para mostrar notificações.</p>'],
+['cal','clock','Por que uma tarefa ficou amarela?','<p>Tarefas em amarelo já passaram do prazo e ainda <b>não têm nota lançada</b>. Toque nela (ou diga <code>lançar nota pendente</code>) para registrar quanto você tirou.</p>'],
+['ativ','camera','Como funciona a aba Atividades?','<p>Tire uma <b>foto</b> da atividade, escolha uma imagem da galeria ou <b>cole o texto</b>. O app lê o texto da foto e abre o <b>Google já pesquisando</b> o enunciado para você estudar.</p><p>Suas buscas ficam guardadas em <b>Pesquisas anteriores</b>.</p>'],
+['ativ','image','O app não conseguiu ler minha foto.','<p>Use uma foto nítida, bem iluminada e reta, de preferência em <b>JPG ou PNG</b>. Se ainda assim não funcionar, digite ou cole o texto da atividade.</p>'],
+['seg','lock','Como protejo o app com senha e Face ID?','<p>Em <b>Configurações → Segurança</b>, crie uma senha (mínimo 4 caracteres) e um e-mail de recuperação. Depois ative o <b>Face ID</b> (ou a biometria do Android).</p><p>Ao abrir o app, a biometria é chamada automaticamente; se não reconhecer, você pode digitar a senha.</p>'],
+['seg','alert','O Face ID aparece como indisponível.','<p>A biometria só funciona quando o app é aberto por um endereço <b>https</b> ou pelo <b>ícone na tela inicial</b>, em um aparelho com Face ID/biometria configurado.</p>'],
+['seg','key','Esqueci minha senha. E agora?','<p>Na tela de bloqueio, toque em <b>Esqueci a senha</b>. Enviamos um <b>código de 6 dígitos</b> para o e-mail de recuperação cadastrado. Digite o código e crie uma nova senha.</p><p>Não chegou? Confira o spam e aguarde 1 minuto para pedir outro código.</p>'],
+['seg','db','Onde meus dados ficam salvos?','<p>Tudo fica salvo <b>no próprio aparelho</b>, no navegador. Nada é enviado para um servidor.</p><p><b>Atenção:</b> limpar os dados do navegador ou desinstalar o app apaga suas notas, e elas não passam sozinhas para outro celular.</p>'],
+['seg','receipt','O que é a Auditoria?','<p>Em <b>Configurações → Auditoria</b> fica o registro de tudo o que foi feito no app: notas lançadas, matérias criadas, mudanças de configuração e comandos de voz, com data e hora.</p>']];
+const CMDS=['tirei 8 na prova de Português','o que temos para hoje?','quanto falta pra passar?','cria a matéria Biologia','como estou indo?','prova de História amanhã','modo escuro','qual minha melhor média?','abre o calendário','muda a média para 6','apaga a última nota','seja formal','minhas matérias','tirei 9 de 10 em Química'];
+const norm=s=>s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
+let cat='all';
+
+/* tema */
+const root=document.documentElement;
+function setT(t){root.dataset.theme=t;$('#lg').src=t=='dark'?'app/logo-dark.png':'app/logo.png';document.querySelector('meta[name=theme-color]').content=t=='dark'?'#393B35':'#F7F5F0'}
+let st=null;try{st=localStorage.getItem('notaup-ajuda-tema')}catch(e){}
+setT(st||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'));
+$('#thm').onclick=()=>{const t=root.dataset.theme=='dark'?'light':'dark';setT(t);try{localStorage.setItem('notaup-ajuda-tema',t)}catch(e){}};
+
+/* título palavra por palavra */
+(()=>{const h=$('#h1');let i=0;h.querySelectorAll('em').forEach(e=>e.outerHTML='§'+e.textContent+'§');
+h.innerHTML=h.innerHTML.split(/(§[^§]+§|\s+)/).filter(Boolean).map(w=>/^\s+$/.test(w)?' ':`<span class="w" style="animation-delay:${.08+i++*.07}s">${w[0]=='§'?'<em>'+w.slice(1,-1)+'</em>':w}</span>`).join('')})();
+
+/* relógio do celular: hora real de quem abre o site */
+const clk=()=>$('#clk').textContent=new Date().toLocaleTimeString('pt-BR',{hour:'2-digit',minute:'2-digit'});clk();setInterval(clk,15000);
+
+/* categorias com indicador deslizante */
+const cats=$('#cats');cats.insertAdjacentHTML('beforeend',C.map(([k,n,l])=>`<button role="tab" data-c="${k}" class="${k==cat?'on':''}">${ic(n)}${l}</button>`).join(''));
+function moveTh(){const b=cats.querySelector('.on'),th=$('#cth');th.style.width=b.offsetWidth+'px';th.style.transform=`translateX(${b.offsetLeft}px)`}
+function edges(){const m=cats.scrollWidth-cats.clientWidth;cats.style.setProperty('--ml',cats.scrollLeft>2?'36px':'0px');cats.style.setProperty('--mr',cats.scrollLeft<m-2?'36px':'0px')}
+cats.addEventListener('scroll',edges,{passive:true});
+cats.onclick=e=>{if(cats._nc)return;const b=e.target.closest('button');if(!b)return;cats.querySelector('.on').classList.remove('on');b.classList.add('on');cat=b.dataset.c;
+  const to=b.offsetLeft-(cats.clientWidth-b.offsetWidth)/2;cats.scrollTo({left:to,behavior:R?'auto':'smooth'});moveTh();draw(true)};
+addEventListener('resize',()=>{moveTh();edges()});document.fonts&&document.fonts.ready.then(()=>{moveTh();edges()});
+
+/* arrastar a barra com o mouse (clicar, segurar e arrastar), com inércia; no celular o dedo já rola nativo */
+let dr=null,inr=0;
+cats.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;cancelAnimationFrame(inr);dr={x:e.clientX,s:cats.scrollLeft,m:0,v:0,lx:e.clientX,lt:e.timeStamp}});
+addEventListener('pointermove',e=>{if(!dr)return;const dx=e.clientX-dr.x;
+  if(!dr.m&&Math.abs(dx)>5){dr.m=1;cats.classList.add('drag')}
+  if(dr.m){cats.scrollLeft=dr.s-dx;const dt=Math.max(1,e.timeStamp-dr.lt);dr.v=.8*((e.clientX-dr.lx)/dt)+.2*dr.v;dr.lx=e.clientX;dr.lt=e.timeStamp}});
+addEventListener('pointerup',()=>{if(!dr)return;const moved=dr.m;let v=-dr.v*16;dr=null;cats.classList.remove('drag');if(!moved)return;
+  cats._nc=1;setTimeout(()=>cats._nc=0);if(R)return;
+  const step=()=>{if(Math.abs(v)<.3)return;cats.scrollLeft+=v;v*=.93;inr=requestAnimationFrame(step)};step()});
+cats.addEventListener('dragstart',e=>e.preventDefault());
+
+/* lista de perguntas */
+const list=$('#list');
+list.innerHTML=F.map(([c,n,q,a],i)=>`<article class="q" id="d${i}" data-c="${c}"><button class="qh" aria-expanded="false" aria-controls="a${i}"><span class="qi">${ic(n)}</span><span class="qt">${q}</span><i class="pm"></i></button><div class="qa" id="a${i}" role="region"><div><div class="in">${a}</div></div></div></article>`).join('');
+const items=[...list.children];items.forEach((el,i)=>{el._q=F[i][2];el._t=norm(F[i][2]+' '+F[i][3].replace(/<[^>]+>/g,' '))});
+const mob=matchMedia('(max-width:720px)');
+list.onclick=e=>{const h=e.target.closest('.qh');if(!h)return;const q=h.parentNode,o=!q.classList.contains('open');q.classList.toggle('open',o);h.setAttribute('aria-expanded',o);
+  if(o){history.replaceState(null,'','#'+q.id);if(mob.matches)setTimeout(()=>q.scrollIntoView({behavior:R?'auto':'smooth',block:'nearest'}),120)}};
+function draw(anim){const s=norm($('#q').value.trim()),ws=s.split(/\s+/).filter(Boolean);let n=0;
+  items.forEach(el=>{const ok=(cat=='all'||el.dataset.c==cat)&&ws.every(w=>el._t.includes(w));el.classList.toggle('hide',!ok);
+    el.querySelector('.qt').innerHTML=ws.length?hl(el._q,ws):el._q;
+    if(ok&&anim&&!R)el.animate([{opacity:0,transform:'translateY(18px)'},{opacity:1,transform:'none'}],{duration:500,delay:n*45,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+    if(ok)n++});
+  $('#none').classList.toggle('on',!n)}
+function hl(t,ws){const nt=norm(t),m=new Array(t.length).fill(0);ws.forEach(w=>{let i=nt.indexOf(w);while(i>-1){for(let k=i;k<i+w.length;k++)m[k]=1;i=nt.indexOf(w,i+1)}});
+  let o='',on=0;for(let i=0;i<t.length;i++){if(m[i]&&!on){o+='<mark>';on=1}if(!m[i]&&on){o+='</mark>';on=0}o+=t[i]}return o+(on?'</mark>':'')}
+
+/* pesquisa */
+let tm;const qi=$('#q');
+qi.oninput=()=>{$('#srch').classList.toggle('has',!!qi.value);clearTimeout(tm);tm=setTimeout(()=>{if(qi.value&&cat!='all')cats.querySelector('[data-c=all]').click();else draw(true);if(qi.value&&scrollY<200)$('#faq').scrollIntoView({behavior:R?'auto':'smooth'})},280)};
+qi.onkeydown=e=>{if(e.key=='Enter')$('#faq').scrollIntoView({behavior:R?'auto':'smooth'})};
+$('#clr').onclick=()=>{qi.value='';qi.oninput();qi.focus()};
+document.querySelectorAll('.hint button').forEach(b=>b.onclick=()=>{qi.value=b.dataset.s;qi.oninput()});
+addEventListener('keydown',e=>{if(e.key=='/'&&!/INPUT|TEXTAREA/.test(document.activeElement.tagName)){e.preventDefault();qi.focus();scrollTo({top:0,behavior:R?'auto':'smooth'})}});
+
+/* comandos em carrossel */
+const half=Math.ceil(CMDS.length/2),mk=a=>[...a,...a].map(c=>`<button>${ic('mic')}<span>${c}</span></button>`).join('');
+$('#m1').innerHTML=mk(CMDS.slice(0,half));$('#m2').innerHTML=mk(CMDS.slice(half));
+document.querySelectorAll('.mt').forEach(m=>m.onclick=e=>{const b=e.target.closest('button');if(!b)return;const t=b.textContent;
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toast('Comando copiado: “'+t+'”'),()=>toast('Diga ao assistente: “'+t+'”'));
+  b.classList.add('cp');setTimeout(()=>b.classList.remove('cp'),1400)});
+let ct;function toast(m){document.querySelectorAll('.toast').forEach(t=>t.remove());const t=document.createElement('div');t.className='toast';t.setAttribute('role','status');t.textContent=m;document.body.appendChild(t);clearTimeout(ct);ct=setTimeout(()=>{t.classList.add('out');setTimeout(()=>t.remove(),400)},2400)}
+
+/* instalar */
+const STEPS={ios:['Toque em <b>Abrir no app</b> pelo <b>Safari</b>','Toque em <b>Compartilhar</b> (quadrado com seta)','Escolha <b>Adicionar à Tela de Início</b>','Toque em <b>Adicionar</b> e pronto!'],and:['Toque em <b>Abrir no app</b> pelo <b>Chrome</b>','Toque no menu <b>⋮</b> no canto superior','Escolha <b>Instalar app</b>','Confirme em <b>Instalar</b> e pronto!']};
+const seg=$('#seg'),stp=o=>{$('#steps').innerHTML=STEPS[o].map(s=>`<li><span>${s}</span></li>`).join('');seg.classList.toggle('r',o=='and');seg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.o==o))};
+seg.onclick=e=>{const b=e.target.closest('button');if(b)stp(b.dataset.o)};stp(/Android/i.test(navigator.userAgent)?'and':'ios');
+
+fillIcons(document);
+
+/* revelar ao rolar */
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');io.unobserve(e.target)}}),{threshold:.12,rootMargin:'0px 0px -40px'});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){if(!R)e.target.animate([{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:700,delay:(e.target._i%6)*60,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});io2.unobserve(e.target)}}),{threshold:.05});
+items.forEach((el,i)=>{el._i=i;io2.observe(el)});
+
+/* topo + progresso */
+let tk=0;addEventListener('scroll',()=>{if(tk)return;tk=requestAnimationFrame(()=>{tk=0;const h=document.documentElement.scrollHeight-innerHeight;$('#prog').style.transform=`scaleX(${h>0?scrollY/h:0})`;$('#hd').classList.toggle('sc',scrollY>10)})},{passive:true});
+
+/* celular: inclinação 3D com o mouse */
+const ph=$('#ph');if(!R&&matchMedia('(hover:hover)').matches){addEventListener('mousemove',e=>{const r=ph.getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/innerWidth,y=(e.clientY-r.top-r.height/2)/innerHeight;ph.style.transform=`rotateY(${x*22}deg) rotateX(${-y*16}deg)`},{passive:true})}
+
+/* contador da média */
+(()=>{const el=$('#cnt'),to=8.4,t0=performance.now()+400,d=1400;if(R){el.textContent='8,4';return}
+  const f=t=>{const p=Math.min(1,Math.max(0,(t-t0)/d)),v=to*(1-Math.pow(1-p,3));el.textContent=v.toFixed(1).replace('.',',');if(p<1)requestAnimationFrame(f)};requestAnimationFrame(f)})();
+
+/* conversa de demonstração em loop */
+const CONV=[['u','Tirei 9 na prova de Química'],['j','Fechou! Nota 9,0 lançada em Química. Média da unidade: 8,8 ✓'],['u','O que temos para hoje?'],['j','Amanhã tem prova de História (10 pts). Bora estudar!'],['u','Quanto falta pra passar em Português?'],['j','Português: média 7,9. Média já garantida ✓']];
+const chat=$('#chat'),orb=$('#orb'),wait=ms=>new Promise(r=>setTimeout(r,ms));
+function add(cls,html){const b=document.createElement('div');b.className='b '+cls;b.innerHTML=html;chat.appendChild(b);while(chat.children.length>3)chat.firstChild.remove();return b}
+(async()=>{await wait(1400);for(let i=0;;i=(i+1)%CONV.length){const [w,t]=CONV[i];
+  if(w=='j'){const d=add('j dots','<i></i><i></i><i></i>');await wait(900);d.remove();orb.classList.add('talk');add('j',t);await wait(1600);orb.classList.remove('talk');await wait(1400)}
+  else{add('u',t);await wait(700)}
+  if(i==CONV.length-1){await wait(1200);chat.innerHTML=''}}})();
+
+/* abrir pergunta pelo link (#d3) */
+draw(false);moveTh();edges();
+if(/^#d\d+$/.test(location.hash)){const q=$(location.hash);if(q){q.classList.add('open','flash');q.querySelector('.qh').setAttribute('aria-expanded','true');setTimeout(()=>q.scrollIntoView({behavior:R?'auto':'smooth',block:'center'}),300)}}
+</script>
+</body></html>
