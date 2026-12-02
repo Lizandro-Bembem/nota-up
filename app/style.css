@@ -149,3 +149,32 @@ nav button{font-size:10.5px;padding:6px 2px}
 .ur{margin-top:14px;padding-top:12px;border-top:1px solid var(--sand)}.uf{margin-top:8px;border:1.5px solid var(--sand);border-radius:14px;background:var(--card);overflow:hidden}.uf .ul{display:flex;align-items:center;gap:8px;padding:0 14px;margin:0}.uf .ul+.ul{border-top:1px solid var(--sand)}.uf .ul span{color:var(--mut);opacity:.65;font-size:16px;font-weight:500;white-space:nowrap}.uf .ul input{flex:1;min-width:0;width:auto;margin:0;padding:14px 0;border:0;background:transparent;text-align:left;letter-spacing:.5px}.uf .ul input::placeholder{color:var(--mut);opacity:.4}
 
 .uf .ul.lk{cursor:pointer}.uf .ul.lk input{pointer-events:none;color:var(--ink)}.uf .ul input:not([readonly]){color:var(--ink)}
+
+/* v11: formato de computador (tela larga): menu lateral, conteúdo largo, janelas no centro */
+@media (min-width:900px){
+#app{max-width:none}
+#app:has(>nav){display:grid;grid-template-columns:250px 1fr;grid-template-rows:100%}
+#app>nav{grid-column:1;grid-row:1;flex-direction:column;justify-content:flex-start;gap:4px;padding:28px 14px;border-top:0;border-right:1px solid var(--sand)}
+#app>nav::before{content:'NotaUp';font-weight:800;font-size:22px;letter-spacing:-.5px;color:var(--ink);padding:0 14px 24px}
+nav button{flex:none;display:flex;align-items:center;gap:12px;padding:12px 14px;font-size:14.5px;border-radius:14px;border:0;text-align:left;transition:background-color .25s,color .25s,transform .15s}
+nav button:hover{background:var(--bg);color:var(--ink)}
+nav button.on{background:var(--bg)}
+nav button.on::after{left:0;right:auto;top:24%;bottom:24%;width:3px;height:auto}
+nav svg{width:20px;height:20px}
+#app>main{grid-column:2;grid-row:1;padding:40px max(48px,calc((100% - 1000px)/2)) 120px}
+h1{font-size:30px}.big{font-size:46px}
+.card{padding:20px 22px}
+.it[onclick],.card .it{margin-left:-10px;margin-right:-10px;padding-left:10px;padding-right:10px;border-radius:12px}
+.it[onclick]:hover{background:color-mix(in srgb,var(--sand) 55%,transparent)}
+.card[onclick]:hover{box-shadow:0 6px 20px -8px #0003}
+.cg{max-width:640px;margin-left:auto;margin-right:auto}.cg button{aspect-ratio:auto;height:54px}
+.btn:hover{border-color:var(--green)}
+.fab{right:40px;bottom:40px;width:64px;height:64px}
+.vp{left:auto;right:40px;bottom:40px;width:440px}
+.toast{left:auto;right:40px;width:400px}
+.sheet{align-items:center;justify-content:center}
+.sheet>div{width:min(560px,92%);border-radius:26px;max-height:86%;padding:26px 26px 30px}
+.sheet.up>div{animation-name:modal}
+.ob{max-width:440px;margin:0 auto}
+}
+@keyframes modal{from{opacity:0;transform:translateY(24px) scale(.96)}}
